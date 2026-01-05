@@ -1,0 +1,21 @@
+groups:
+- name: basic-alerts
+  rules:
+
+  - alert: InstanceDown
+    expr: up == 0
+    for: 3s
+    labels:
+      severity: critical
+    annotations:
+      summary: "Instância fora do ar"
+      description: "{{ $labels.instance }} está inacessível."
+
+  - alert: HighCPUUsage
+    expr: rate(node_cpu_seconds_total{mode!="idle"}[1m]) > 0.8
+    for: 5s
+    labels:
+      severity: warning
+    annotations:
+      summary: "CPU alta"
+      description: "CPU acima de 80% por mais de 1 minuto"
